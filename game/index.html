@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Clash — Twin Forge Duel</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #120a1c; }
+  body { font-family: sans-serif; color: #e8ddf2; }
+  #wrap { width: 1280px; margin: 0 auto; }
+  canvas { display: block; width: 1280px; height: 720px; background: #2a1740; }
+  #bar { display: flex; gap: 18px; align-items: center; padding: 10px 4px; font-size: 14px; }
+  #bar label { cursor: pointer; }
+  #bar button { cursor: pointer; background: #ff4d2e; color: #fff; border: 2px solid #ffd23e;
+    border-radius: 8px; padding: 6px 14px; font-weight: bold; font-size: 14px; }
+  #bar span { color: #cbb8d8; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="bar">
+    <button id="start-btn" type="button">Start fight</button>
+    <button id="rematch-btn" type="button">Rematch</button>
+    <label><input id="cpu-toggle" type="checkbox"> CPU opponent for P2</label>
+    <span id="cpu-state">CPU: OFF (2P)</span>
+    <span>P1: A/D move, W jump, S block, F G H J K L attack &middot; P2: arrows + , . / M N B</span>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
