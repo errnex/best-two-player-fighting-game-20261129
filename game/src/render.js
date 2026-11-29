@@ -450,8 +450,8 @@ export class Renderer {
       ctx.fillText('COMBO', 1234, 232);
     }
     this.drawMovePads(match, input);
-    // Announcements.
-    if (match.announce && match.announceT > 0 && match.phase !== 'title') {
+    // Announcements (the match-end overlay draws its own banner, so skip it there).
+    if (match.announce && match.announceT > 0 && match.phase !== 'title' && match.phase !== 'matchEnd') {
       const a = match.phase === 'intro' ? Math.min(1, (90 - match.announceT) / 12) : 1;
       ctx.save();
       ctx.translate(640, 300);
@@ -607,6 +607,10 @@ export class Renderer {
       grad.addColorStop(1, '#ff4d2e');
       ctx.fillStyle = grad;
       ctx.fillText(match.announce, 640, 300);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 30px sans-serif';
+      const loser = match.loser;
+      ctx.fillText(`${match.winner.def.name} ${match.winner.roundsWon}  —  ${loser ? loser.roundsWon : 0} ${loser ? loser.def.name : ''}`, 640, 356);
       ctx.fillStyle = '#ff4d2e';
       rr(ctx, 520, 420, 240, 60, 10); ctx.fill();
       ctx.strokeStyle = '#ffd23e';

@@ -59,6 +59,23 @@ export function stageShot(match, name) {
     match.announceT = 0;
     return;
   }
+  if (name === 'win') {
+    match.phase = 'matchEnd';
+    match.phaseT = 40;
+    match.round = 3;
+    match.timer = 8 * 60;
+    p1.x = 540; p2.x = 780;
+    p1.health = 41; p2.health = 0;
+    p1.meter = 40; p2.meter = 10;
+    p1.roundsWon = 2; p2.roundsWon = 1;
+    p2.state = 'ko'; p2.stateT = 20;
+    p1.state = 'win'; p1.stateT = 20;
+    match.winner = p1;
+    match.loser = p2;
+    match.announce = 'KIRA WINS THE FORGE';
+    match.announceT = 9999;
+    return;
+  }
   if (name === 'ko') {
     match.phase = 'roundEnd';
     match.phaseT = 40;
